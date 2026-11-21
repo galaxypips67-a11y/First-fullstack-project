@@ -125,7 +125,7 @@ const rolldicenodisplay = "Craps-rolldice-nodisplay"
          formatdicerolled()
          document.getElementById(rolldicenodisplay).style.display = "none"
          const dicerollelement = document.getElementById(dicerollElements)
-         rollADie({ element: dicerollelement, numberOfDice: 2, callback:processdiceresult, delay:10000000});
+         rollADie({ element: dicerollelement, numberOfDice: 2, callback:delayprocessresult, delay:10000000});
       }
 
          
@@ -142,6 +142,9 @@ const rolldicenodisplay = "Craps-rolldice-nodisplay"
          document.getElementById(dicerollElements).style.transform = "scale(" + scale + ")"
       }
 
+      function delayprocessresult(diceresult){
+         setTimeout(function() {  processdiceresult(diceresult); }, 2000);
+      }
       function processdiceresult(diceresult){
          const sum = diceresult.reduce((partialSum, a) => partialSum + a, 0);
           let diceResult = bets.even
