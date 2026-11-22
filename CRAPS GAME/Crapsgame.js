@@ -194,7 +194,7 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
 
       function ExitGame(){
          alert("After Playing " + currentrounds + " Rounds, You leave with " + currentMoney + "$")
-           hidemaingamesection()
-           ShowRegistrationpane ()
-         (document.getElementById(crapsusernameinput).value) = " "
+           hidemaingamesection();
+           ShowRegistrationpane ();
+         (document.getElementById(crapsusernameinput).value) = ""
       }
