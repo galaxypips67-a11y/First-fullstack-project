@@ -49,7 +49,7 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
         }else{ 
         removeRegistrationpane ()
         Showmaingamesection () 
-        crapsgamesetting()
+        crapsRoundsetting()
       }}
 
       function removeRegistrationpane () {
@@ -57,14 +57,28 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
       }
 
 
+        function ShowRegistrationpane () {
+         document.getElementById(crapsRegistrationpane).style.display = "block"
+      }
+
+
       function Showmaingamesection () {
           document.getElementById(crapsgamemainsection).style.display = "block"
       }
 
+       function hidemaingamesection() {
+          document.getElementById(crapsgamemainsection).style.display = "none"
+      }
 
-      function crapsgamesetting(){
+
+
+      function crapsRoundsetting(){
+          document.getElementById(dicerollElements).style.display = "none"
          document.getElementById(CrapsFinishgamecontainer).style.display = "none"
+         document.getElementById(rolldicenodisplay).style.display = "block"
+              document.getElementById(CrapsBetinggridcontainers).style.display = "block"
          document.getElementById("CrapsUsercontainer").innerHTML =  crapsusername
+        canchangeBet = true
           setmoney(startingMoney)
           setrounds( startingRounds)
           beteven()
@@ -128,6 +142,7 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
       function Rolldice(){
          canchangeBet = false
          formatdicerolled()
+         document.getElementById(dicerollElements).style.display = "block"
          document.getElementById(rolldicenodisplay).style.display = "none"
          const dicerollelement = document.getElementById(dicerollElements)
          rollADie({ element: dicerollelement, numberOfDice: 2, callback:delayprocessresult, delay:10000000});
@@ -175,3 +190,11 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
              document.getElementById(CrapsRoundFinishMessages ).innerHTML = Roundfinishmessage
       }
       
+
+
+      function ExitGame(){
+         alert("After Playing " + currentrounds + " Rounds, You leave with " + currentMoney + "$")
+           hidemaingamesection()
+           ShowRegistrationpane ()
+         (document.getElementById(crapsusernameinput).value) = " "
+      }
