@@ -32,6 +32,10 @@ const CrapsRounds =  "CrapsRoundssection"
 const CrapsUserBetMoney = "Craps-User-Bet-Amount"
 const dicerollElements = "Craps-rolldice-animation-container"
 const rolldicenodisplay = "Craps-rolldice-nodisplay"
+const CrapsBetinggridcontainers = "Craps-Bettingrid-Container"
+const CrapsFinishgamecontainer = "Craps-RoundFinisgrid-Container"
+const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
+
 
 
 ///Graps Input user
@@ -59,6 +63,7 @@ const rolldicenodisplay = "Craps-rolldice-nodisplay"
 
 
       function crapsgamesetting(){
+         document.getElementById(CrapsFinishgamecontainer).style.display = "none"
          document.getElementById("CrapsUsercontainer").innerHTML =  crapsusername
           setmoney(startingMoney)
           setrounds( startingRounds)
@@ -152,10 +157,21 @@ const rolldicenodisplay = "Craps-rolldice-nodisplay"
             diceResult = bets.odd
           }
          setrounds(currentrounds + 1)
+         let Roundfinishmessage = ""
           if(diceResult === currentbets){
             setmoney(currentMoney + currentBetAmount)
+            Roundfinishmessage = "YOU WIN!"
           }else{
             setmoney(currentMoney - currentBetAmount)
+            Roundfinishmessage = "YOU LOSE😢"
           }
+
+          if(currentMoney === 0 ){
+            Roundfinishmessage = "Y0U'RE OUT"
+          }
+
+          document.getElementById(CrapsBetinggridcontainers).style.display = "none"
+             document.getElementById(CrapsFinishgamecontainer).style.display = "block"
+             document.getElementById(CrapsRoundFinishMessages ).innerHTML = Roundfinishmessage
       }
       

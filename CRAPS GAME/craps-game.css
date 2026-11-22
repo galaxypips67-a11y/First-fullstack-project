@@ -128,11 +128,11 @@
 }
 
 
-.Craps-bet-button{
+.Craps-bet-button,.Craps-Finishbet-button{
     padding:calc(var(--height-scale-)*0.01);
 }
 
-.Craps-bet-button:hover{
+.Craps-bet-button:hover, .Craps-Finishbet-button:hover{
     cursor: pointer;
     font-weight: bold;
 }
@@ -158,4 +158,21 @@
 #Craps-rolldice-animation-container{
      margin-top: calc(var(--height-scale-)*-0.10);
       margin-left: calc(var(--height-scale-)*-0.08);
+}
+
+
+.Craps-bettingfinish-grid{
+     display: grid;
+    grid-template-columns: 33% auto 33%;
+    width: 80%;
+    margin: calc(var(--height-scale-)*-0.01) auto;
+    border: solid white 1px;
+    border-radius: 4px;
+}
+
+#Craps-Round-Finish-Message{
+    padding:calc(var(--height-scale-)*0.03);
+    border-right: 1px solid white;
+    border-left: 1px solid white;
+    background: rgba(0,0,0,0.5);
 }
