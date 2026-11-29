@@ -176,3 +176,14 @@
     border-left: 1px solid white;
     background: rgba(0,0,0,0.5);
 }
+
+
+#Craps-Next-Round-button-Disable{
+     background: rgba(0,0,0,0.5);
+     color: grey;
+}
+
+
+#Craps-Next-Round-button-Disable:hover{
+    cursor: not-allowed;
+}

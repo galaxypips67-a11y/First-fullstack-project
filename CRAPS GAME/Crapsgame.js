@@ -35,6 +35,8 @@ const rolldicenodisplay = "Craps-rolldice-nodisplay"
 const CrapsBetinggridcontainers = "Craps-Bettingrid-Container"
 const CrapsFinishgamecontainer = "Craps-RoundFinisgrid-Container"
 const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
+const Crapsnextroundbuttondisabled = "Craps-Next-Round-button-Disable"
+const crapsnextroundbutton = "Craps-Next-Round-button"
 
 
 
@@ -74,6 +76,8 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
 
       function crapsFirstRoundsetting(){
          document.getElementById("CrapsUsercontainer").innerHTML =  crapsusername
+         document.getElementById(Crapsnextroundbuttondisabled).style.display = "none"
+          document.getElementById(crapsnextroundbutton).style.display = "block"
         canchangeBet = true
           setmoney(startingMoney)
           setrounds( startingRounds)
@@ -192,6 +196,9 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
 
           if(currentMoney === 0 ){
             Roundfinishmessage = "Y0U'RE OUT"
+            document.getElementById(Crapsnextroundbuttondisabled).style.display = "block"
+            document.getElementById(crapsnextroundbutton).style.display = "none"
+             
           }
 
           document.getElementById(CrapsBetinggridcontainers).style.display = "none"
