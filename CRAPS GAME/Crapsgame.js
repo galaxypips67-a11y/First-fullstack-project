@@ -49,7 +49,7 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
         }else{ 
         removeRegistrationpane ()
         Showmaingamesection () 
-        crapsRoundsetting()
+      crapsFirstRoundsetting()
       }}
 
       function removeRegistrationpane () {
@@ -72,18 +72,27 @@ const CrapsRoundFinishMessages = "Craps-Round-Finish-Message"
 
 
 
-      function crapsRoundsetting(){
-          document.getElementById(dicerollElements).style.display = "none"
-         document.getElementById(CrapsFinishgamecontainer).style.display = "none"
-         document.getElementById(rolldicenodisplay).style.display = "block"
-              document.getElementById(CrapsBetinggridcontainers).style.display = "block"
+      function crapsFirstRoundsetting(){
          document.getElementById("CrapsUsercontainer").innerHTML =  crapsusername
         canchangeBet = true
           setmoney(startingMoney)
           setrounds( startingRounds)
           beteven()
            setbet(minimumBet)
+           crapsNextRoundsetting()
       }
+
+
+       function crapsNextRoundsetting(){
+          document.getElementById(dicerollElements).style.display = "none"
+         document.getElementById(CrapsFinishgamecontainer).style.display = "none"
+         document.getElementById(rolldicenodisplay).style.display = "block"
+         document.getElementById(CrapsBetinggridcontainers).style.display = "block"
+        canchangeBet = true
+          beteven()
+           setbet(minimumBet)
+      }
+
 
       function setmoney(money){
          currentMoney = money
