@@ -8,7 +8,7 @@
 
 
 #craps-game{
-    background-image: url(../images/casinoimg.jpg);
+    background-image: url("../images/casinoimg.jpg");
     color: white;
     background-position: center top;
   
@@ -27,7 +27,7 @@
     height: var(--height-scale-);
     border: 2px solid white;
      margin: 40px auto ;
-    background-image: url('/images/premium_5.avif');
+    background-image: url("../images/premium_5.avif");
     background-size: cover;
     background-position: center top;
     position: relative;
