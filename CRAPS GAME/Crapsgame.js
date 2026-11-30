@@ -1,6 +1,3 @@
-///Craps Game MAIN Data
-
-let crapsusername  = ""
 
 
 ///Graps Game settings
@@ -13,6 +10,11 @@ const   bets = {
 }                     //create the type of bets we are about to make.
 
 const minimumBet = 100
+
+//CRAPS DICE ROLL SETTINGS 
+const NumbdiceToRoll = 2
+const hidedicedelayms = 1000000
+const processdelaydiceresultMs = 2000
 
 //In-Game Variables
 let currentMoney = startingMoney
@@ -40,7 +42,46 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
 
 
 
-///Graps Input user
+
+     //HTML MANIPULATION FUNCTIONS
+
+      function Showelement(elementID){
+          document.getElementById(elementID).style.display = "block"
+      }
+
+
+      
+      function hideelement(elementID){
+          document.getElementById(elementID).style.display = "None"
+      }
+
+      function removeRegistrationpane () {
+         hideelement(crapsRegistrationpane)
+      }
+
+
+        function ShowRegistrationpane () {
+         Showelement(crapsRegistrationpane)
+      }
+
+
+      function Showmaingamesection () {
+         Showelement(crapsgamemainsection)
+      }
+
+       function hidemaingamesection() {
+          hideelement(crapsgamemainsection)
+      }
+
+
+
+      ///Craps Game MAIN Data
+
+      let crapsusername  = ""
+
+
+///Graps GAME STARTING POINT
+
       function crapsgame() {
         crapsusername = (document.getElementById(crapsusernameinput).value)
         let crapsfirstcharacter= /^[0-9]|[^a-zA-Z0-9._]/g 
@@ -54,30 +95,15 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
       crapsFirstRoundsetting()
       }}
 
-      function removeRegistrationpane () {
-         document.getElementById(crapsRegistrationpane).style.display = "None"
-      }
 
 
-        function ShowRegistrationpane () {
-         document.getElementById(crapsRegistrationpane).style.display = "block"
-      }
 
-
-      function Showmaingamesection () {
-          document.getElementById(crapsgamemainsection).style.display = "block"
-      }
-
-       function hidemaingamesection() {
-          document.getElementById(crapsgamemainsection).style.display = "none"
-      }
-
-
+      // ROUND MANAGEMENT FUNCTIONS
 
       function crapsFirstRoundsetting(){
          document.getElementById("CrapsUsercontainer").innerHTML =  crapsusername
-         document.getElementById(Crapsnextroundbuttondisabled).style.display = "none"
-          document.getElementById(crapsnextroundbutton).style.display = "block"
+        hideelement(Crapsnextroundbuttondisabled)
+         Showelement(crapsnextroundbutton)
         canchangeBet = true
           setmoney(startingMoney)
           setrounds( startingRounds)
@@ -88,8 +114,8 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
 
 
        function crapsNextRoundsetting(){
-          document.getElementById(dicerollElements).style.display = "none"
-         document.getElementById(CrapsFinishgamecontainer).style.display = "none"
+          hideelement(dicerollElements)
+         hideelement(CrapsFinishgamecontainer)
          document.getElementById(rolldicenodisplay).style.display = "block"
          document.getElementById(CrapsBetinggridcontainers).style.display = "block"
         canchangeBet = true
@@ -97,6 +123,7 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
            setbet(minimumBet)
       }
 
+     // USER SCORE SETTINGS
 
       function setmoney(money){
          currentMoney = money
@@ -108,7 +135,8 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
          document.getElementById("crapsroundsettings").innerHTML = rounds
       }
       
-
+      
+      // MANAGE USERS BET SELECTIONS
 
       function beteven(){
          choosebet(bets.even)
@@ -151,14 +179,15 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
       }
 
 
+      // MANAGE ROLL DICE AND PROCESS RESULT FUNCTIONS
 
       function Rolldice(){
          canchangeBet = false
          formatdicerolled()
          document.getElementById(dicerollElements).style.display = "block"
-         document.getElementById(rolldicenodisplay).style.display = "none"
+         hideelement(rolldicenodisplay)
          const dicerollelement = document.getElementById(dicerollElements)
-         rollADie({ element: dicerollelement, numberOfDice: 2, callback:delayprocessresult, delay:10000000});
+         rollADie({ element: dicerollelement, numberOfDice: NumbdiceToRoll, callback:delayprocessresult, delay:hidedicedelayms});
       }
 
          
@@ -176,7 +205,7 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
       }
 
       function delayprocessresult(diceresult){
-         setTimeout(function() {  processdiceresult(diceresult); }, 2000);
+         setTimeout(function() {  processdiceresult(diceresult); }, processdelaydiceresultMs );
       }
       function processdiceresult(diceresult){
          const sum = diceresult.reduce((partialSum, a) => partialSum + a, 0);
@@ -197,16 +226,17 @@ const crapsnextroundbutton = "Craps-Next-Round-button"
           if(currentMoney === 0 ){
             Roundfinishmessage = "Y0U'RE OUT"
             document.getElementById(Crapsnextroundbuttondisabled).style.display = "block"
-            document.getElementById(crapsnextroundbutton).style.display = "none"
+          hideelement(crapsnextroundbutton)
              
           }
 
-          document.getElementById(CrapsBetinggridcontainers).style.display = "none"
+          hideelement(CrapsBetinggridcontainers)
              document.getElementById(CrapsFinishgamecontainer).style.display = "block"
              document.getElementById(CrapsRoundFinishMessages ).innerHTML = Roundfinishmessage
       }
       
 
+      // EXIT GAME FUNCTIONS
 
       function ExitGame(){
          alert("After Playing " + currentrounds + " Rounds, You leave with " + currentMoney + "$")
